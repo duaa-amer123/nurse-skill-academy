@@ -21,7 +21,7 @@
 </div>
 </template>
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useCoursesStore } from '../stores/courses'
 const route = useRoute()
@@ -38,6 +38,7 @@ const current = ref(0)
 const answers = ref({})
 const finished = ref(false)
 const score = computed(() => questions.value.filter((q,i) => answers.value[i] === q.answer).length)
+  watch(finished, v => { if (v && score.value >= 4) localStorage.setItem('passed-' + route.params.id, '1') })
 function next(){ if(current.value < questions.value.length-1) current.value++; else finished.value = true }
 function restart(){ current.value=0; answers.value={}; finished.value=false }
 </script>
