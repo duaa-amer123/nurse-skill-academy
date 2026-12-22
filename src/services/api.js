@@ -1,4 +1,4 @@
-const BASE = 'http://127.0.0.1:8000/api'
+ const BASE = const BASE = 'https://nurse-backend-4t72.onrender.com/api'
 async function request(method, path, body){
   const token = localStorage.getItem('token')
   const res = await fetch(BASE + path, {
