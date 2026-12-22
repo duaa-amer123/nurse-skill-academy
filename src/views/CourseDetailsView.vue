@@ -8,7 +8,7 @@
 <p style="font-weight:bold">{{ course.price }} شيكل</p>
 <p>التقدم: {{ progress }}% ✅</p>
 <progress :value="progress" max="100" style="width:100%;height:15px"></progress>
-<div v-if="progress === 100" style="margin-top:20px">
+<div v-if="progress === 100 && passed" style="margin-top:20px">
 <div style="background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 50%,#fffbeb 100%);padding:8px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.06);box-shadow:0 10px 30px rgba(0,0,0,0.15)">
 <div style="border:3px solid #d4af37;border-radius:8px;padding:5px">
 <div style="border:1px solid #d4af37;border-radius:6px;padding:25px;text-align:center;background:white">
@@ -57,6 +57,7 @@ const course = computed(() => store.courses.find(c => c.id == route.params.id))
 const isEnrolled = computed(() => store.enrolled.includes(Number(route.params.id)))
 const isDone = (l) => (store.done[course.value.id] || []).includes(l.title || l)
 const progress = computed(() => { if (!course.value) return 0; const d = (store.done[course.value.id] || []).length; return Math.round(d / course.value.lessons.length * 100) })
+  const passed = computed(() => localStorage.getItem('passed-' + route.params.id) === '1')
 const selectedLesson = ref('')
 const videoId = computed(() => selectedLesson.value?.videoId || 'UGOeeqSo_ws')
 function enroll() { store.enroll(Number(route.params.id)) }
