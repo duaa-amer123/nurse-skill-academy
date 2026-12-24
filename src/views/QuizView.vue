@@ -2,7 +2,8 @@
 <div style="max-width:600px;margin:20px auto;padding:15px">
 <button @click="$router.back()">← رجوع</button>
 <h1>📝 امتحان: {{ course?.title }}</h1>
-<div v-if="!finished">
+<p v-if="!questions.length">...جاري تحميل الأسئلة</p>
+    <div v-else-if="!finished">
 <p>السؤال {{ current + 1 }} / {{ questions.length }}</p>
 <div style="background:white;padding:15px;border-radius:12px">
 <h3>{{ questions[current].q }}</h3>
@@ -15,30 +16,46 @@
 <h2>جبتِ {{ score }} / {{ questions.length }}</h2>
 <p v-if="score >= 4">مبروك! نجحتي، روحي خدي شهادتك 🎓</p>
 <p v-else>حاولي مرة تانية، بتقدريها 💪</p>
-<button @click="$router.push('/courses/' + $route.params.id)" style="background:#0f766e;color:white;border:none;padding:12px 25px;border-radius:8px">روحي للشهادة</button>
-<button @click="restart" style="background:#f1f5f9;border:none;padding:12px 25px;border-radius:8px;margin-right:8px">إعادة الامتحان</button>
+<button v-if="score >= 4" @click="$router.push('/courses/' + $route.params.id)" style="background:#0f766e;color:white;border:none;padding:12px 25px;border-radius:8px">روحي للشهادة</button>
+<button @click="restart" style="background:#f1f5f9;color:#0f766e;font-weight:bold;border:none;padding:12px 25px;border-radius:8px;margin-right:8px">إعادة الامتحان</button>
 </div>
 </div>
 </template>
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, onMounted } from 'vue'
+import api from '../services/api'
 import { useRoute } from 'vue-router'
 import { useCoursesStore } from '../stores/courses'
 const route = useRoute()
 const store = useCoursesStore()
 const course = computed(() => store.courses.find(c => c.id == route.params.id))
-const questions = ref([
-{ q: 'ما هو المعدل الطبيعي لضغط الدم؟', options: ['120/80', '200/120', '90/50'], answer: 0 },
-{ q: 'وين بنقيس النبض غالبا؟', options: ['الرسغ', 'الركبة', 'الكوع'], answer: 0 },
-{ q: 'شو أول خطوة قبل أي إجراء تمريضي؟', options: ['غسل اليدين', 'لبس النظارة', 'شرب قهوة'], answer: 0 },
-{ q: 'المعدل الطبيعي للحرارة؟', options: ['37 درجة', '40 درجة', '30 درجة'], answer: 0 },
-{ q: 'شو بنعمل لو المريض عنده جرح؟', options: ['ننظفه ونغطيه', 'نتركه', 'نحط عليه تراب'], answer: 0 },
-])
+const questions = ref([])
+onMounted(async () => {
+  try {
+    const data = await api.get('/questions')
+    const list = data.data || data
+    questions.value = list.map(x => {
+      const order = x.options.map((_,i)=>i).sort(()=>Math.random()-0.5)
+      return { id:x.id, category_id:x.category_id, q:x.question,
+        options: order.map(i=>x.options[i]),
+        answer: order.indexOf(x.correct_answer), orig: order }
+    })
+  } catch (e) { console.error(e) }
+})
 const current = ref(0)
 const answers = ref({})
 const finished = ref(false)
 const score = computed(() => questions.value.filter((q,i) => answers.value[i] === q.answer).length)
   watch(finished, v => { if (v && score.value >= 4) localStorage.setItem('passed-' + route.params.id, '1') })
-function next(){ if(current.value < questions.value.length-1) current.value++; else finished.value = true }
+async function next(){
+  if(current.value < questions.value.length-1){ current.value++; return }
+  finished.value = true
+  try{
+    await api.post('/attempts',{
+      category_id: questions.value[0].category_id,
+      answers: questions.value.map((q,i)=>({question_id:q.id, selected:q.orig[answers.value[i]]}))
+    })
+  }catch(e){ console.error(e) }
+}
 function restart(){ current.value=0; answers.value={}; finished.value=false }
 </script>
