@@ -1,4 +1,5 @@
-const BASE = import.meta.env.VITE_API_URL || 'https://nurse-backend-api.onrender.com/api'
+const BASE = import.meta.env.VITE_API_URL || 'https://nurse-backend-4t72.onrender.com/api';
+
 async function request(method, path, body){
   const token = localStorage.getItem('token')
   const res = await fetch(BASE + path, {
