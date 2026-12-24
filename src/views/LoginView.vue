@@ -9,7 +9,6 @@
 <p v-if="error" style="color:red">{{ error }}</p>
 <button @click="doAction" style="background:#0f766e;color:white;border:none;padding:12px;width:100%;border-radius:8px">{{ isRegister ? 'إنشاء حساب' : 'دخول' }}</button>
 <p @click="isRegister = !isRegister" style="color:#0f766e;cursor:pointer;margin-top:12px">{{ isRegister ? 'عندك حساب؟ سجلي دخول' : 'ما عندك حساب؟ اعملي حساب' }}</p>
-<div style="background:#fef3c7;padding:10px;border-radius:8px;margin-top:15px;font-size:13px">حساب الأدمن للتجربة:<br /><b>duaa</b> / <b>1234</b></div>
 </div>
 </div>
 </template>
