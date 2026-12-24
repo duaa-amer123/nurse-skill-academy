@@ -21,5 +21,6 @@ export const useCoursesStore = defineStore('courses', () => {
   function toggleLesson(courseId, lesson) { if (!done.value[courseId]) done.value[courseId] = []; const i = done.value[courseId].indexOf(lesson); if (i >= 0) done.value[courseId].splice(i,1); else done.value[courseId].push(lesson); done.value = {...done.value} }
   watch(enrolled, (v) => localStorage.setItem('enrolled', JSON.stringify(v)), { deep: true })
   watch(done, (v) => localStorage.setItem('done', JSON.stringify(v)), { deep: true })
-  return { courses, enrolled, done, enroll, unenroll, toggleLesson }
-})
+ setTimeout(() => api.get('/courses').then(({data}) => { if (data.length) courses.value = data.map(c => ({...c, price: Number(c.price) || 0, lessons: typeof c.lessons === 'string' ? c.lessons.split('|').filter(Boolean).map(t => ({title: t.trim(), videoId: 'QkNhZZsp1Oo', content: 'شرح درس ' + t.trim()})) : (Array.isArray(c.lessons) ? c.lessons : [])})) }).catch(() => {}), 2500); return { courses, enrolled, done, enroll, unenroll, toggleLesson }
+return { courses, enrolled, done, enroll, unenroll, toggleLesson }})
+}) 
