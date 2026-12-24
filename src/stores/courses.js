@@ -15,8 +15,8 @@ export const useCoursesStore = defineStore('courses', () => {
   ])
   api.get('/courses').then(({data}) => { if (data.length) courses.value = data }).catch(() => {})
   api.get('/courses').then(({data}) => { if (data.length) courses.value = data.map(c => ({...c, lessons: typeof c.lessons === 'string' ? c.lessons.split('|').filter(Boolean).map(t => ({title: t.trim(), videoId: 'UG0eeqSo_ws', content: 'شرح درس ' + t.trim()})) : c.lessons})) }).catch(() => {});const enrolled = ref(JSON.parse(localStorage.getItem('enrolled') || '[]'))
-  const done = ref(JSON.parse(localStorage.getItem('done') || '{}'))
-  function enroll(id) { if (!enrolled.value.includes(id)) enrolled.value.push(id) }
+ api.get('/courses').then(({data}) => { if (data.length) courses.value = data.map(c => ({...c, price: Number(c.price) || 0, lessons: typeof c.lessons === 'string' ? c.lessons.split('|').filter(Boolean).map(t => ({title: t.trim(), videoId: 'UG0eeqSo_ws', content: 'شرح درس ' + t.trim()})) : (Array.isArray(c.lessons) ? c.lessons : [])})) }).catch(() => {}); const done = ref(JSON.parse(localStorage.getItem('done') || '{}'))
+  const done = ref(JSON.parse(localStorage.getItem('done') || '{}'));function enroll(id) { if (!enrolled.value.includes(id)) enrolled.value.push(id) }
   function unenroll(id) { enrolled.value = enrolled.value.filter(e => e !== id) }
   function toggleLesson(courseId, lesson) { if (!done.value[courseId]) done.value[courseId] = []; const i = done.value[courseId].indexOf(lesson); if (i >= 0) done.value[courseId].splice(i,1); else done.value[courseId].push(lesson); done.value = {...done.value} }
   watch(enrolled, (v) => localStorage.setItem('enrolled', JSON.stringify(v)), { deep: true })
