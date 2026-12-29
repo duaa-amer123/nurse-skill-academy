@@ -24,6 +24,18 @@ export const useAuthStore = defineStore('auth', () => {
   function logout(){ user.value = null; localStorage.removeItem('token'); save() }
   function changePassword(newPass){ if(!user.value) return false; user.value.password = newPass; save(); return true }
   function updateUser(username, data){ const u = users.value.find(x => x.username === username); if(u){ Object.assign(u, data); save() } }
-  function addDemoUsers(){}
+  function addDemoUsers(){
+  if(users.value.length) return
+  const d = new Date().toISOString()
+  users.value = [
+    { name:'Admin', username:'admin', role:'admin', status:'active', joinedAt:d, createdAt:d, created_at:d, courses:[], coursesCount:0 },
+    { name:'Sara Ahmed', username:'sara', role:'student', status:'active', joinedAt:d, createdAt:d, created_at:d, courses:[1,2], coursesCount:2 },
+    { name:'Omar Khaled', username:'omar', role:'student', status:'active', joinedAt:d, createdAt:d, created_at:d, courses:[1], coursesCount:1 },
+    { name:'Lina Hassan', username:'lina', role:'student', status:'active', joinedAt:d, createdAt:d, created_at:d, courses:[1,2,3], coursesCount:3 },
+    { name:'Yousef Nasser', username:'yousef', role:'student', status:'active', joinedAt:d, createdAt:d, created_at:d, courses:[1], coursesCount:1 },
+    { name:'Maya Salem', username:'maya', role:'student', status:'active', joinedAt:d, createdAt:d, created_at:d, courses:[1,2], coursesCount:2 }
+  ]
+  save()
+  }
   return { user, users, login, register, logout, changePassword, updateUser, addDemoUsers }
 })
