@@ -7,7 +7,10 @@
 <RouterLink to="/cart" style="color:white">🛒 السلة ({{ cart.count }})</RouterLink>
 <RouterLink v-if="auth.user?.role === 'admin'" to="/admin" style="color:white;margin:0 10px">الأدمن</RouterLink>
 </nav>
-<div style="padding:20px;max-width:800px;margin:auto"><RouterView /></div>
+<div style="padding:20px;max-width:800px;margin:auto">
+<button v-if="route.path !== '/'" @click="goBack" style="background:white;color:#0f766e;border:1px solid #0f766e;border-radius:20px;padding:6px 16px;margin-bottom:15px;cursor:pointer;font-size:15px">→ رجوع</button>
+<RouterView />
+</div>
 </div>
 </template>
 
@@ -18,8 +21,15 @@ img { max-width:100%; }
 </style>
 
 <script setup>
+import { useRoute, useRouter } from "vue-router"
 import { useCartStore } from "./stores/cart"
 import { useAuthStore } from "./stores/auth"
 const cart = useCartStore()
 const auth = useAuthStore()
+const route = useRoute()
+const router = useRouter()
+function goBack() {
+  if (window.history.length > 1) router.back()
+  else router.push("/")
+}
 </script>
