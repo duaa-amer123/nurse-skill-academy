@@ -33,7 +33,7 @@ for (const f of folders) if (f.keys.some(k=>c.title.includes(k))) return f.name
 return 'أساسيات التمريض'
 }
 const count = n => store.courses.filter(c=>folderOf(c)===n).length
-const btn = active => `padding:14px 8px;border-radius:12px;border:2px solid ${active?'#0ea5e9':'#e5e7eb'};background:${active?'#e0f2fe':'white'};font-weight:bold;cursor:pointer`
+const btn = active => `padding:14px 8px;border-radius:12px;border:2px solid ${active?'#0ea5e9':'#e5e7eb'};background:${active?'#e0f2fe':'white'};color:#0f172a;font-weight:bold;cursor:pointer`
 const filtered = computed(() => store.courses.filter(c =>
 (!folder.value || folderOf(c)===folder.value) &&
 (c.title.includes(search.value) || c.description.includes(search.value))))
