@@ -1,7 +1,7 @@
 <template>
 <div style="max-width:100%;overflow-x:hidden;margin:0 auto;padding:0 10px;background:#f8fafc;box-sizing:border-box;min-height:100vh">
 <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 15px;background:#0f766e;color:white"><span>👤 {{ auth.user?.name || 'ضيف' }}</span><button @click="logout" style="background:#ef4444;color:white;border:none;padding:6px 12px;border-radius:6px">خروج</button></div><div style="background:linear-gradient(135deg,#0f766e,#0f766e);color:white;padding:25px 20px;border-radius:0 0 25px 25px;text-align:center">
- <img src="/banner.jpg" style="width:100%;height:180px;object-fit:cover;border-radius:16px;margin-bottom:15px" /><h1 style="margin:0;font-size:22px">أهلا {{ auth.user?.name || 'بك' }} 👋</h1>
+ <img src="/banner.jpg" style="width:100%;height:auto;display:block;border-radius:16px;margin-bottom:15px" /><h1 style="margin:0;font-size:22px">أهلا {{ auth.user?.name || 'بك' }} 👋</h1>
 <p style="opacity:0.9;margin:5px 0">كملي تعلمك اليوم، باقي خطوة وتصيري ممرضة محترفة</p>
 <div style="background:rgba(255,255,255,0.2);border-radius:12px;padding:10px;margin-top:15px">🏆 عندك {{ finished }} شهادة • مسجلة في {{ enrolledCount }} دورة</div>
 </div>
