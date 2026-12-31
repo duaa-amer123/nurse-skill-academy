@@ -2,7 +2,7 @@
 <div>
 <nav style="background:#0f766e;padding:15px;display:flex;gap:15px;justify-content:center">
 <RouterLink to="/" style="color:white">الرئيسية</RouterLink>
-<RouterLink to="/courses" style="color:white">الدورات</RouterLink>
+<RouterLink to="/folders" style="color:white">الدورات</RouterLink>
 <RouterLink to="/my-courses" style="color:white">دوراتي</RouterLink>
 <RouterLink to="/cart" style="color:white">🛒 السلة ({{ cart.count }})</RouterLink>
 <RouterLink v-if="auth.user?.role === 'admin'" to="/admin" style="color:white;margin:0 10px">الأدمن</RouterLink>

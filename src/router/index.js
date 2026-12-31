@@ -8,9 +8,10 @@ import QuizView from '../views/QuizView.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import CoursesView from '../views/CoursesView.vue'
+import FoldersView from '../views/FoldersView.vue'
 import MyCoursesView from '../views/MyCoursesView.vue'
 import CourseDetailsView from '../views/CourseDetailsView.vue'
-const routes = [{ path: '/', component: HomeView }, { path: '/courses', component: CoursesView }, { path: '/my-courses', component: MyCoursesView }, { path: '/courses/:id', component: CourseDetailsView },
+const routes = [{ path: '/', component: HomeView }, { path: '/courses', component: CoursesView }, { path: '/folders', component: FoldersView }, { path: '/my-courses', component: MyCoursesView }, { path: '/courses/:id', component: CourseDetailsView },
   { path: '/quiz/:id', component: QuizView }
 ,
   { path: '/login', component: LoginView },
