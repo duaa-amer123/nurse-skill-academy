@@ -1,24 +1,11 @@
 <template>
 <div style="max-width:100%;overflow-x:hidden;margin:0 auto;padding:0 10px;background:#f8fafc;box-sizing:border-box;min-height:100vh">
 <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 15px;background:#0f766e;color:white"><span>👤 {{ auth.user?.name || 'ضيف' }}</span><button @click="logout" style="background:#ef4444;color:white;border:none;padding:6px 12px;border-radius:6px">خروج</button></div><div style="background:linear-gradient(135deg,#0f766e,#0f766e);color:white;padding:25px 20px;border-radius:0 0 25px 25px;text-align:center">
- <h1 style="margin:0;font-size:22px">أهلا {{ auth.user?.name || 'بك' }} 👋</h1>
+ <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800" style="width:100%;height:180px;object-fit:cover;border-radius:16px;margin-bottom:15px" /><h1 style="margin:0;font-size:22px">أهلا {{ auth.user?.name || 'بك' }} 👋</h1>
 <p style="opacity:0.9;margin:5px 0">كملي تعلمك اليوم، باقي خطوة وتصيري ممرضة محترفة</p>
 <div style="background:rgba(255,255,255,0.2);border-radius:12px;padding:10px;margin-top:15px">🏆 عندك {{ finished }} شهادة • مسجلة في {{ enrolledCount }} دورة</div>
 </div>
-<div style="padding:15px">
-<h2>📚 دوراتي</h2>
-<div v-for="c in myCourses" :key="c.id" @click="$router.push('/courses/' + c.id)" style="background:white;padding:12px;margin:8px 0;border-radius:16px;overflow:hidden;position:relative;display:flex;box-shadow:0 4px 14px rgba(0,0,0,.06) !important;gap:10px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,0.05);cursor:pointer">
-<img :src="c.image" style="width:70px;height:70px;object-fit:cover;border-radius:10px" />
-<div style="flex:1;text-align:right"><b>{{ c.title }}</b><br /><span style="color:#666;font-size:13px">التقدم: {{ getProgress(c) }}%</span><div style="background:#e5e7eb;height:6px;border-radius:5px;margin-top:5px;overflow:hidden;max-width:100%"><div :style="{width: getProgress(c) + '%', background:'#0f766e', height:'100%'}"></div></div></div>
-<span style="font-size:20px">›</span>
-</div>
-<p v-if="myCourses.length===0" style="text-align:center;color:#666">لسه ما سجلتي في دورة، سجلي هلأ 👇</p>
-<h2 style="margin-top:20px">✨ دورات مميزة</h2>
-<div v-for="c in featured" :key="c.id" @click="$router.push('/courses/' + c.id)" style="background:white;padding:12px;margin:8px 0;border-radius:16px;overflow:hidden;position:relative;display:flex;box-shadow:0 4px 14px rgba(0,0,0,.06) !important;gap:10px;align-items:center;cursor:pointer">
-<img :src="c.image" style="width:70px;height:70px;object-fit:cover;border-radius:10px" />
-<div><b>{{ c.title }}</b><br /><span style="color:#0f766e;font-weight:bold">{{ c.price }} شيكل</span></div>
-</div>
-<button v-if="auth.user?.role === 'admin'" @click="$router.push('/admin')" style="background:#b45309;color:white;border:none;padding:12px;border-radius:12px;width:100%;margin-bottom:10px">👑 لوحة الأدمن</button><button @click="$router.push('/courses')" style="background:#0f766e;color:white;border:none;padding:14px;border-radius:12px;width:100%;margin-top:10px;font-size:16px">تصفح كل الدورات →</button>
+<div style="padding:15px"><button v-if="auth.user?.role === 'admin'" @click="$router.push('/admin')" style="background:#b45309;color:white;border:none;padding:12px;border-radius:12px;width:100%;margin-bottom:10px">👑 لوحة الأدمن</button><button @click="$router.push('/courses')" style="background:#0f766e;color:white;border:none;padding:14px;border-radius:12px;width:100%;margin-top:10px;font-size:16px">تصفح كل الدورات →</button>
 </div>
 </div>
 </template>
