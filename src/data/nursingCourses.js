@@ -36,4 +36,5 @@ const raw = [
 ['علم التشريح ووظائف الأعضاء 2','متطلب كلية','تشريح ووظائف القلب والتنفس والهضم والكلى والغدد.','anatomy,heart'],
 ['الإحصاء الحيوي','متطلب كلية','تحليل البيانات الصحية والإحصاء الوصفي والاستدلالي.','statistics,chart'],
 ]
-export const nursingCourses = raw.map((c,i)=>({id:10+i,title:c[0],category:c[1],description:c[2],price:0,image:'https://loremflickr.com/800/500/'+c[3]+'?lock='+(10+i),lessons:[{title:'مقدمة المادة',videoId:'',content:c[2]}]}))
+const imgs=['1584515933487-779824d29309', '1603398938378-e54eab446dde', '1576765608535-5f04d1e3f289', '1516627145497-ae6968895b74', '1587745416684-47953f16f02f', '1576091160399-112ba8d25d1d', '1579684385127-1ef15d508118', '1551601651-2a8555f1a136', '1559757148-5c350d0d3c56', '1490645935967-10de6ba17061', '1519494026892-80bbd2d6fd0d', '1559839734-2b71ea197ec2']
+export const nursingCourses=raw.map((c,i)=>({id:10+i,title:c[0],category:c[1],description:c[2],price:0,image:'https://images.unsplash.com/photo-'+imgs[i%12]+'?w=600',lessons:[{title:'مقدمة المادة',videoId:'',content:c[2]}]}))
