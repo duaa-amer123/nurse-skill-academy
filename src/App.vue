@@ -5,7 +5,7 @@
 <RouterLink to="/courses" style="color:white">الدورات</RouterLink>
 <RouterLink to="/my-courses" style="color:white">دوراتي</RouterLink>
 <RouterLink to="/cart" style="color:white">🛒 السلة ({{ cart.count }})</RouterLink>
-<RouterLink v-if="!auth.user || auth.user.role === 'admin'" to="/admin" style="color:white">⚙️ الأدمن</RouterLink>
+<RouterLink v-if="auth.user?.role === 'admin'" to="/admin" style="color:white;margin:0 10px">الأدمن</RouterLink>
 </nav>
 <div style="padding:20px;max-width:800px;margin:auto"><RouterView /></div>
 </div>
