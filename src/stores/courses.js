@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, watch } from 'vue'
 import api from '../services/api'
+import { nursingCourses } from '../data/nursingCourses'
 export const useCoursesStore = defineStore('courses', () => {
   const courses = ref([
     { id: 1, title: 'أساسيات التمريض', description: 'تعلم أساسيات التمريض والعناية بالمرضى وقياس العلامات الحيوية', price: 50, image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?w=600', lessons: [{ title: 'قياس الضغط والنبض', videoId: 'ZEZQNjLw1WM', content: 'شرح درس قياس الضغط والنبض' }, { title: 'قياس الحرارة والسكر', videoId: 'ZEZQNjLw1WM', content: 'شرح درس قياس الحرارة والسكر' }, { title: 'إعطاء الحقن', videoId: 'UGOeeqSo_ws', content: 'شرح درس إعطاء الحقن' }, { title: 'العناية بالمرضى', videoId: 'UGOeeqSo_ws', content: 'شرح درس العناية بالمرضى' }] },
@@ -12,7 +13,7 @@ export const useCoursesStore = defineStore('courses', () => {
     { id: 7, title: 'التغذية العلاجية', description: 'التغذية السليمة للمرضى ومرضى السكري والضغط', price: 30, image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600', lessons: [{ title: 'أساسيات التغذية', videoId: 'UGOeeqSo_ws', content: 'شرح درس أساسيات التغذية' }, { title: 'تغذية مرضى السكري', videoId: 'UGOeeqSo_ws', content: 'شرح درس تغذية مرضى السكري' }, { title: 'تغذية مرضى الضغط', videoId: 'UGOeeqSo_ws', content: 'شرح درس تغذية مرضى الضغط' }] },
     { id: 8, title: 'الصحة النفسية', description: 'دعم المرضى نفسيا والتعامل مع القلق والاكتئاب', price: 40, image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600', lessons: [{ title: 'التعامل مع القلق', videoId: 'UGOeeqSo_ws', content: 'شرح درس التعامل مع القلق' }, { title: 'دعم مرضى الاكتئاب', videoId: 'UGOeeqSo_ws', content: 'شرح درس دعم مرضى الاكتئاب' }, { title: 'التواصل مع المريض', videoId: 'UGOeeqSo_ws', content: 'شرح درس التواصل مع المريض' }] },
     { id: 9, title: 'تمريض العمليات', description: 'التحضير للعمليات والتعقيم والعناية بعد العملية', price: 55, image: 'https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=600', lessons: [{ title: 'التعقيم والتحضير', videoId: 'UGOeeqSo_ws', content: 'شرح درس التعقيم والتحضير' }, { title: 'تجهيز غرفة العمليات', videoId: 'UGOeeqSo_ws', content: 'شرح درس تجهيز غرفة العمليات' }, { title: 'العناية بعد العملية', videoId: 'UGOeeqSo_ws', content: 'شرح درس العناية بعد العملية' }] }
-  ])
+  ,...nursingCourses])
 const enrolled = ref(JSON.parse(localStorage.getItem('enrolled') || '[]'))
   const done = ref(JSON.parse(localStorage.getItem('done') || '{}'));function enroll(id) { if (!enrolled.value.includes(id)) enrolled.value.push(id) }
   function unenroll(id) { enrolled.value = enrolled.value.filter(e => e !== id) }
